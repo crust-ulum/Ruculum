@@ -1,0 +1,189 @@
+<html>
+<head>
+<title>Ruculum</title>
+</head>
+<body>
+e = document.createElement("div")
+e.setAttribute("style","font-family:\"Consolas\", monospace;color:white;font-size:30px;word-break:break-word;user-select:none;white-space:pre-wrap")
+document.body.appendChild(e)
+o1a = document.createElement("font")
+e.appendChild(o1a)
+o1b = document.createElement("font")
+e.appendChild(o1b)
+e.appendChild(document.createElement("br"))
+o2 = document.createElement("font")
+e.appendChild(o2)
+o3 = document.createElement("font")
+e.appendChild(o3)
+e.appendChild(document.createElement("br"))
+o4a = document.createElement("font")
+e.appendChild(o4a)
+o4b = document.createElement("font")
+e.appendChild(o4b)
+e.appendChild(document.createElement("br"))
+o5 = document.createElement("font")
+e.appendChild(o5)
+e.appendChild(document.createElement("br"))
+o6 = document.createElement("font")
+e.appendChild(o6)
+for (let i = 0; i < 10; i++) {
+    o6p = document.createElement("font")
+    o6p.setAttribute("id",`o6-${i+1}`)
+    e.appendChild(o6p)
+}
+o7 = document.createElement("font")
+e.appendChild(o7)
+o7.innerHTML = `<a href="about:blank" style="color:#ff8;font-size:20px">manual (non-working for now)</a>`
+
+n = 0; t = Date.now(); rt = Date.now()
+z = 1; rd = 0; h = []; w = []; zorp = false
+ou = [
+    2,
+        /* amount of rolls done:
+            0 = 123,456,789 r
+            1 = 123,456.789 kr
+            2 = 123.456789 Mr
+            3 = 1.23456789 Gr
+            4 = 0.00123457 Tr
+        */
+    2,
+    2,
+        /* global/local roll rate:
+            0 = 123,456,789 rHz
+            1 = 123,456.789 krHz
+            2 = 123.456789 MrHz
+            3 = 1.23456789 GrHz
+            4 = 0.00123457 TrHz
+            5 = 123,456,789 r/min
+            6 = 123,456.789 kr/min
+            7 = 123.456789 Mr/min
+            8 = 1.23456789 Gr/min
+            9 = 0.00123457 Tr/min
+            10 = 123,456,789 r/hr
+            11 = 123,456.789 kr/hr
+            12 = 123.456789 Mr/hr
+            13 = 1.23456789 Gr/hr
+            14 = 0.00123457 Tr/hr
+        */
+    0
+        /* rolls per chunk:
+            0 = 123,456,789 r
+            1 = 123,456.789 kr
+            2 = 123.456789 Mr
+            3 = 1.23456789 Gr
+            4 = 0.00123457 Tr
+        */
+]
+        /* rng:
+            0 = 123,456,789 R
+            1 = 123,456.789 kR
+            2 = 123.456789 MR
+            3 = 1.23456789 GR
+            4 = 0.00123457 TR
+            5 = 123,456,789 R (... blR)
+            6 = 123,456.789 kR (... blR)
+            7 = 123.456789 MR (... blR)
+            8 = 1.23456789 GR (... blR)
+            9 = 0.00123457 TR (... blR)
+            10 = 123,456,789 R (... dlR)
+            11 = 123,456.789 kR (... dlR)
+            12 = 123.456789 MR (... dlR)
+            13 = 1.23456789 GR (... dlR)
+            14 = 0.00123457 TR (... dlR)
+        */
+function sd(x) {
+    return x.toString().substr(4,11) + " " + x.toString().substr(16,8) + "." + (x%1000).toString().padStart(3,"0")
+}
+function sk(x) {
+    let sk_ = [Math.floor(x/3600/24),Math.floor(x/3600)%24,Math.floor(x/60)%60,Math.floor(x)%60,Math.floor(x*1000)%1000]
+    return `${sk_[0].toLocaleString()};${sk_[1].toString().padStart(2,"0")}:${sk_[2].toString().padStart(2,"0")}:${sk_[3].toString().padStart(2,"0")}.${sk_[4].toString().padStart(3,"0")}`
+}
+function sn(x,xf) {
+    return Math.floor(x).toLocaleString() + (x%1).toFixed(xf).substr(1)
+}
+function M() {
+    R = 100000000/Math.random()
+    w.push([R,sd(new Date()),8])
+    w.sort((a,b)=>b[0]-a[0])
+    if (w.length > 10) w.splice(10,1)
+}
+function clicklisteners() {
+    o1a.addEventListener("click",(()=>{
+        ou[0] = (ou[0]+1)%5
+    }))
+    o2.addEventListener("click",(()=>{
+        ou[1] = (ou[1]+1)%14
+    }))
+    o3.addEventListener("click",(()=>{
+        ou[2] = (ou[2]+1)%14
+    }))
+    o4a.addEventListener("click",(()=>{
+        ou[3] = (ou[3]+1)%5
+    }))
+    for (let i = 0; i < 10; i++) {
+        document.getElementById(`o6-${i+1}`).addEventListener("click",(()=>{
+            w[i][2] = (w[i][2]+1)%14
+        }))
+    }
+}
+function o14f(x,xx) {
+    if (xx == 0) return x.toLocaleString() + " r"
+    if (xx == 1) return Math.floor(x/1e3).toLocaleString() + (x/1e3%1).toFixed(3).substr(1) + " kr"
+    if (xx == 2) return Math.floor(x/1e6).toLocaleString() + (x/1e6%1).toFixed(6).substr(1) + " Mr"
+    if (xx == 3) return Math.floor(x/1e9).toLocaleString() + (x/1e9%1).toFixed(8).substr(1) + " Gr"
+    if (xx == 4) return Math.floor(x/1e12).toLocaleString() + (x/1e12%1).toFixed(8).substr(1) + " Tr"
+}
+function o23f(x,xx) {
+    let y = Math.floor(xx/5)
+    let a = ""
+    let k = 0
+    if (y == 0) k = x
+    if (y == 1) k = x*60
+    if (y == 2) k = x*60*60
+    if (xx%5 == 0) a = Math.floor(k).toLocaleString() + (k%1).toFixed(3).substr(1)
+    if (xx%5 == 1) a = Math.floor(k/1e3).toLocaleString() + (k/1e3%1).toFixed(3).substr(1)
+    if (xx%5 == 2) a = Math.floor(k/1e6).toLocaleString() + (k/1e6%1).toFixed(6).substr(1)
+    if (xx%5 == 3) a = Math.floor(k/1e9).toLocaleString() + (k/1e9%1).toFixed(8).substr(1)
+    if (xx%5 == 4) a = Math.floor(k/1e12).toLocaleString() + (k/1e12%1).toFixed(8).substr(1)
+    return a + " " + ["r","kr","Mr","Gr","Tr"][xx%5] + ["Hz","/min","/hr"][y]
+}
+function o5f(x,xx) {
+    let y = Math.floor(xx/5)
+    let a = ""; let b = ""
+    if (y == 0) b = ""
+    if (y == 1) b = ` (${sn(Math.log2(x),6)} blR)`
+    if (y == 2) b = ` (${sn(Math.log10(x),6)} dlR)`
+    if (xx%5 == 0) a = x.toLocaleString() + " R"
+    if (xx%5 == 1) a = Math.floor(x/1e3).toLocaleString() + (x/1e3%1).toFixed(3).substr(1) + " kR"
+    if (xx%5 == 2) a = Math.floor(x/1e6).toLocaleString() + (x/1e6%1).toFixed(6).substr(1) + " MR"
+    if (xx%5 == 3) a = Math.floor(x/1e9).toLocaleString() + (x/1e9%1).toFixed(8).substr(1) + " GR"
+    if (xx%5 == 4) a = Math.floor(x/1e12).toLocaleString() + (x/1e12%1).toFixed(8).substr(1) + " TR"
+    return a + b
+}
+clicklisteners()
+st = sd(new Date())
+I = setInterval(()=>{
+    q = 25_000_000
+    for (let i = 0; i < 25_000_000; i++) {
+        if (Math.random() < 0.00000001) {
+            M()
+        }
+    }
+    n += q; prt = rt; rt = Date.now(); rd++
+    S = (rt-t)/1000; S_ = (rt-prt)/1000
+    h.push(S_); if (h.length > 100) h.splice(0,1)
+    ht = 0; h.map((x)=>ht+=x)
+    o1a.innerHTML = o14f(rd*q,ou[0])
+    o1b.innerHTML = ` / ${sk(S)} (${S.toFixed(3)}s)`
+    o2.innerHTML = o23f(n/S,ou[1]) + " [g]"
+    o3.innerHTML = h.length == 100 ? "\n" + o23f(q*h.length/ht,ou[2]) + " [l]" : ""
+    o4a.innerHTML = o14f(q,ou[3])
+    o4b.innerHTML = ` in ${S_.toFixed(3)}s`
+    o5.innerHTML = `Start: ${st}`
+    for (let i = 0; i < w.length; i++) {
+        document.getElementById(`o6-${i+1}`).innerHTML =
+`<font style="color:hsl(${Math.log2(w[i][0])*15},100%,50%)">${o5f(w[i][0],w[i][2])} [${w[i][1]}]</font>\n`
+    }
+},0)
+</body>
+</html>
