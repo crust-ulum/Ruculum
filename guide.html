@@ -1,0 +1,51 @@
+<html>
+<head>
+<title>G:Ruculum</title>
+</head>
+<body>
+<script>
+document.bgColor = "black"
+e = document.createElement("div")
+e.setAttribute("style","font-family:\"Consolas\", monospace;color:white;font-size:20px;word-break:break-word;user-select:none;white-space:pre-wrap")
+document.body.appendChild(e)
+
+e.innerHTML = `manual
+
+PREFIXES:
+(no prefix) x 1
+k- (kilo-) x 1,000
+M- (mega-) x 1,000,000
+G- (giga-) x 1,000,000,000
+T- (tera-) x 1,000,000,000,000
+P- (peta-) x 1,000,000,000,000,000
+E- (exa-) x 10^18
+Z- (zetta-) x 10^21
+Y- (yotta-) x 10^24
+R- (ronna-) x 10^27
+Q- (quetta-) x 10^30
+
+ABBREVIATIONS:
+~ r (roll) - a roll is an action yielding a number.
+getting 1 or greater is 1 in 1 (certain)
+getting 2 or greater is 1 in 2 (coin flip)
+getting 1,000 or greater is 1 in 1,000
+etc.
+using the prefixes mentioned above, 1 kr is 1,000 r and 1 Mr is 1,000,000 r.
+~ R (RNG) - the unit denoting how rare an event is.
+1 R is 1 in 1 (certain)
+2 R is 1 in 2 (coin flip)
+1,000 R is 1 in 1,000
+this can also have a prefix.
+~ blR (binary log RNG): this is the log base 2 of the rng. (1,024 R is 10 blR).
+~ dlR (decimal log RNG): this is the log base 10 of the rng. (1,000 R is 3 dlR).
+~ rHz (rollhertz) - the amount of rolls that is performed every second.
+1 rHz is 1 roll per second.
+1,000 rHz is 1,000 rolls per second.
+the average MrHz (megarollhertz) is 100.
+~ r/min (rolls per minute) - the amount of rolls that is performed every minute.
+~ r/hr (rolls per hour) - the amount of rolls that is performed every hour.
+these speed units can also have prefixes.
+`
+</script>
+</body>
+</html>
