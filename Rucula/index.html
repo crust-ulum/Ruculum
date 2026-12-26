@@ -27,7 +27,7 @@ e.innerHTML = "_\n<font style='font-size:30px'>Rolls: 0\nTop 10 best: None\nMute
 e2.innerHTML = "Roll"
 
 ro = 0n; br = []; bry = 10
-ss = 100n
+ss = 60n
 function j(x,ix,base,hue) {
     ix++; let b = 0.95**ix
     return `<font style='font-size:${Math.max(base*b,0)}px;color:hsl(${hue}deg,100%,${50-50*(1-b)}%)'>${ix==1?".":""}${x}</font>`
@@ -52,15 +52,15 @@ function interpret(x,s) {
     x = x.split(".")
     return 10n**ss*BigInt(x[0]) + BigInt(x[1].padStart(Number(s),"0"))
 }
-function coinflip() {
-    return Math.random() > 0.5
-}
 function fairroll(s) {
     let w = 0n
     let t = 0n
     while (true) {
-        w = coinflip()?2n*w+1n:2n*w
-        t++
+        //w = Math.random()>0.5?2n*w+1n:2n*w
+        //t++
+        w *= 2n**64n
+        w += crypto.getRandomValues(new BigUint64Array(1))[0]
+        t += 64n
         let v = [w==0?-1n:(2n**t*10n**s)/w,(2n**t*10n**s)/(w+1n)]
         if (v[0] == v[1]) return v[0]
     }
