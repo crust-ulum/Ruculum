@@ -1,0 +1,91 @@
+<html>
+<head>
+<title>Rucula</title>
+</head>
+<body>
+<script>
+document.bgColor = "black"
+e2 = document.createElement("button")
+e2.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:30px;border:none;outline:1px solid white;background-color:black")
+e2.onclick = roll
+document.body.appendChild(e2)
+document.body.appendChild(document.createElement("br"))
+e = document.createElement("div")
+e.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:100px;word-break:break-word;white-space:pre-wrap;user-select:none;")
+document.body.appendChild(e)
+e3 = document.createElement("input")
+e3.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:30px;border:none;outline:1px solid white;background-color:black")
+document.body.appendChild(e3)
+e3.value = "1"
+document.body.appendChild(document.createElement("br"))
+
+e.innerHTML = "_\n<font style='font-size:30px'>Rolls: 0\nTop 10 best: None\nMute rolls below: </font>"
+e2.innerHTML = "Roll"
+
+ro = 0n; br = []; bry = 10
+ss = 100n
+function j(x,ix,base,hue) {
+    ix++; let b = 0.95**ix
+    return `<font style='font-size:${Math.max(base*b,0)}px;color:hsl(${hue}deg,100%,${50-50*(1-b)}%)'>${ix==1?".":""}${x}</font>`
+}
+function jj(x,base,base2,hue) {
+    return `<font style='font-size:${base2}px;color:hsl(${hue}deg,100%,50%)'>${x[0]}</font>${x[1].split("").map((x,ix)=>j(x,ix,base,hue)).join("")}`
+}
+function brk(x,ix,hue) {
+    let xd = decimal(x[0],ss)
+    return `<font style='font-size:30px;color:hsl(${hue}deg,100%,50%)'>${ix==9?"X":ix+1}. </font>${jj(xd,30,30,hue)}<font style='font-size:30px;color:hsl(${hue}deg,100%,50%)'>[${x[1].toLocaleString()} r]</font>`
+}
+function play(x,y) {
+    let w = new Audio(`./sounds/${x}.mp3`)
+    w.playbackRate = 1.5
+    w.volume = y==undefined?1:y
+    if (x == 1) w.volume *= .3
+    w.play()
+}
+function interpret(x,s) {
+    x = x.replaceAll(",","")
+    if (!x.includes(".")) x += "."
+    x = x.split(".")
+    return 10n**ss*BigInt(x[0]) + BigInt(x[1].padStart(Number(s),"0"))
+}
+function coinflip() {
+    return Math.random() > 0.5
+}
+function fairroll(s) {
+    let w = 0n
+    let t = 0n
+    while (true) {
+        w = coinflip()?2n*w+1n:2n*w
+        t++
+        let v = [w==0?-1n:(2n**t*10n**s)/w,(2n**t*10n**s)/(w+1n)]
+        if (v[0] == v[1]) return v[0]
+    }
+}
+function log(x,s) {
+    let xx = decimal(x,s)
+    return Math.log2(Number((x/10n**s).toString()+"."+(x%10n**s).toString().padStart(Number(s),"0")))*15
+}
+function decimal(x,s) {
+    return [(x/10n**s).toLocaleString(),(x%10n**s).toString().padStart(Number(s),"0")]
+}
+function roll() {
+    let m = fairroll(ss)
+    let mm = (m/10n**ss).toString()
+    ro++
+    let md = decimal(m,ss)
+    let ml = Number(mm[0])
+    if (br.length != bry) {
+        br.push([m,ro])
+        br.sort((a,b)=>a[0]-b[0]<0?1:a[0]-b[0]>0?-1:0)
+    } else if (m > br[bry-1][0]) {
+        br.push([m,ro])
+        br.sort((a,b)=>a[0]-b[0]<0?1:a[0]-b[0]>0?-1:0)
+        br.splice(bry,1)
+    }
+    e.innerHTML = `<font style='font-size:30px'>1 in </font>${jj(md,50,100,log(m,ss))}\n<font style='font-size:30px'>Rolls: ${ro.toLocaleString()}\nTop 10 best:\n${br.map((x,ix)=>brk(x,ix,log(x[0],ss))).join("\n")}\nMute rolls below: </font>`
+    if (e3.value == "" ? true : m >= interpret(e3.value,ss)) play(Math.min((ml>=3?1:0)+2*mm.length-1,75),.5)
+}
+I = setInterval(_=>Math.random(), 0)
+</script>
+</body>
+</html>
