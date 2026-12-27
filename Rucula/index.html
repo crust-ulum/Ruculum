@@ -7,7 +7,7 @@
 <script>
 document.bgColor = "black"
 e2 = document.createElement("button")
-e2.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:30px;border:none;outline:1px solid white;background-color:black")
+e2.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:50px;border:none;outline:1px solid white;background-color:black")
 e2.onclick = roll
 document.body.appendChild(e2)
 e6 = document.createElement("font")
@@ -66,11 +66,22 @@ function fairroll(s) {
     let w = 0n
     let t = 0n
     while (true) {
-        //w = Math.random()>0.5?2n*w+1n:2n*w
-        //t++
-        w *= 2n**64n
-        w += crypto.getRandomValues(new BigUint64Array(1))[0]
-        t += 64n
+        // version 1
+        // w = Math.random()>0.5?2n*w+1n:2n*w
+        // t++
+
+        // version 2
+        // w *= 2n**64n
+        // w += crypto.getRandomValues(new BigUint64Array(1))[0]
+        // t += 64n
+
+        // version 3
+        let ww = crypto.getRandomValues(new BigUint64Array(10))
+        for (let ww_ of ww) {
+            w <<= 64n
+            w += ww_
+        } 
+        t += 640n
         let v = [w==0?-1n:(2n**t*10n**s)/w,(2n**t*10n**s)/(w+1n)]
         if (v[0] == v[1]) return v[0]
     }
