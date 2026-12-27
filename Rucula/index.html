@@ -8,7 +8,7 @@
 document.bgColor = "black"
 e2 = document.createElement("button")
 e2.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:50px;border:none;outline:1px solid white;background-color:black")
-e2.onclick = roll
+e2.onclick = () => roll(true)
 document.body.appendChild(e2)
 e6 = document.createElement("font")
 e6.setAttribute("style","font-family:'consolas',monospace;color:black;font-size:30px;word-break:break-word;white-space:pre-wrap;user-select:none;")
@@ -100,7 +100,7 @@ function share(x,y) {
     let x4 = x3[0]
     play(Math.min((x4>=3?1:0)+2*x3.length-1,75),.5)
 }
-function roll() {
+function roll(load) {
     m = fairroll(ss)
     let mm = (m/10n**ss).toString()
     ro++
@@ -115,8 +115,8 @@ function roll() {
         br.splice(bry,1)
     }
     let e5c = `hsl(${log(m,ss)}deg,100%,50%)`
-    e5.setAttribute("style",`font-family:'consolas',monospace;color:${e5c};font-size:30px;border:none;outline:1px solid ${e5c};background-color:black`)
-    e.innerHTML = `<font style='font-size:30px'>1 in </font>${jj(md,50,100,log(m,ss))}\n<font style='font-size:30px'>Rolls: ${ro.toLocaleString()}\nTop 10 best:\n${br.map((x,ix)=>brk(x,ix,log(x[0],ss))).join("\n")}\nMute rolls below: </font>`
+    if (load) e5.setAttribute("style",`font-family:'consolas',monospace;color:${e5c};font-size:30px;border:none;outline:1px solid ${e5c};background-color:black`)
+    if (load) e.innerHTML = `<font style='font-size:30px'>1 in </font>${jj(md,50,100,log(m,ss))}\n<font style='font-size:30px'>Rolls: ${ro.toLocaleString()}\nTop 10 best:\n${br.map((x,ix)=>brk(x,ix,log(x[0],ss))).join("\n")}\nMute rolls below: </font>`
     if (e3.value == "" ? true : m >= interpret(e3.value,ss)) play(Math.min((ml>=3?1:0)+2*mm.length-1,75),.5)
 }
 </script>
