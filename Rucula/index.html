@@ -85,6 +85,9 @@ function decimal(x,s) {
 function share(x,y) {
     let x2 = decimal(x,ss)
     navigator.clipboard.writeText(`I got a 1 in ${x2[0]}.${x2[1]}... for roll #${y.toLocaleString()} on Rucula and all I got was this message to share on social media.\nTry it out here: https://crust-ulum.github.io/Ruculum/Rucula`)
+    let x3 = (x/10n**ss).toString()
+    let x4 = x3[0]
+    play(Math.min((x4>=3?1:0)+2*x3.length-1,75),.5)
 }
 function roll() {
     m = fairroll(ss)
