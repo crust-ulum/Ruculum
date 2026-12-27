@@ -10,6 +10,14 @@ e2 = document.createElement("button")
 e2.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:30px;border:none;outline:1px solid white;background-color:black")
 e2.onclick = roll
 document.body.appendChild(e2)
+e6 = document.createElement("font")
+e6.setAttribute("style","font-family:'consolas',monospace;color:black;font-size:30px;word-break:break-word;white-space:pre-wrap;user-select:none;")
+e6.innerHTML = "."
+document.body.appendChild(e6)
+e5 = document.createElement("button")
+e5.setAttribute("style","display:none")
+e5.onclick = () => share(m,ro)
+document.body.appendChild(e5)
 document.body.appendChild(document.createElement("br"))
 e = document.createElement("div")
 e.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:100px;word-break:break-word;white-space:pre-wrap;user-select:none;")
@@ -26,6 +34,7 @@ e4.innerHTML = `<a href="https://crust-ulum.github.io/Ruculum" style="color:#ff8
 
 e.innerHTML = "_\n<font style='font-size:30px'>Rolls: 0\nTop 10 best: None\nMute rolls below: </font>"
 e2.innerHTML = "Roll"
+e5.innerHTML = "Share"
 
 ro = 0n; br = []; bry = 10
 ss = 60n
@@ -38,7 +47,7 @@ function jj(x,base,base2,hue) {
 }
 function brk(x,ix,hue) {
     let xd = decimal(x[0],ss)
-    return `<font style='font-size:30px;color:hsl(${hue}deg,100%,50%)'>${ix==9?"X":ix+1}. </font>${jj(xd,30,30,hue)}<font style='font-size:30px;color:hsl(${hue}deg,100%,50%)'>[${x[1].toLocaleString()} r]</font>`
+    return `<font style='font-size:30px;color:hsl(${hue}deg,100%,50%)'>${ix==9?"X":ix+1}. </font>${jj(xd,30,30,hue)}<font style='font-size:30px;color:hsl(${hue}deg,100%,50%)'>[${x[1].toLocaleString()} r] </font><button style="font-family:'consolas',monospace;color:hsl(${log(x[0],ss)}deg,100%,50%);font-size:20px;border:none;outline:1px solid hsl(${log(x[0],ss)}deg,100%,50%);background-color:black" onclick="share(${x[0]}n,${x[1]}n)">Share</button>`
 }
 function play(x,y) {
     let w = new Audio(`./sounds/${x}.mp3`)
@@ -73,8 +82,12 @@ function log(x,s) {
 function decimal(x,s) {
     return [(x/10n**s).toLocaleString(),(x%10n**s).toString().padStart(Number(s),"0")]
 }
+function share(x,y) {
+    let x2 = decimal(x,ss)
+    navigator.clipboard.writeText(`I got a 1 in ${x2[0]}.${x2[1]}... for roll #${y.toLocaleString()} on Rucula and all I got was this message to share on social media.\nTry it out here: https://crust-ulum.github.io/Ruculum/Rucula`)
+}
 function roll() {
-    let m = fairroll(ss)
+    m = fairroll(ss)
     let mm = (m/10n**ss).toString()
     ro++
     let md = decimal(m,ss)
@@ -87,10 +100,11 @@ function roll() {
         br.sort((a,b)=>a[0]-b[0]<0?1:a[0]-b[0]>0?-1:0)
         br.splice(bry,1)
     }
+    let e5c = `hsl(${log(m,ss)}deg,100%,50%)`
+    e5.setAttribute("style",`font-family:'consolas',monospace;color:${e5c};font-size:30px;border:none;outline:1px solid ${e5c};background-color:black`)
     e.innerHTML = `<font style='font-size:30px'>1 in </font>${jj(md,50,100,log(m,ss))}\n<font style='font-size:30px'>Rolls: ${ro.toLocaleString()}\nTop 10 best:\n${br.map((x,ix)=>brk(x,ix,log(x[0],ss))).join("\n")}\nMute rolls below: </font>`
     if (e3.value == "" ? true : m >= interpret(e3.value,ss)) play(Math.min((ml>=3?1:0)+2*mm.length-1,75),.5)
 }
-I = setInterval(_=>Math.random(), 0)
 </script>
 </body>
 </html>
