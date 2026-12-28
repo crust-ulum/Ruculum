@@ -7,93 +7,104 @@
 <script>
 document.bgColor = "black"
 e = document.createElement("div")
-e.setAttribute("style","font-family:\"Consolas\", monospace;color:white;font-size:20px;word-break:break-word;user-select:none;white-space:pre-wrap")
+e.setAttribute("style",st0 = "font-family:\"Consolas\", monospace;color:white;font-size:20px;word-break:break-word;user-select:none;white-space:pre-wrap")
 document.body.appendChild(e)
-o1a = document.createElement("font")
+st1 = 'font-family:\"Consolas\", monospace;color:white;font-size:20px;background-color:black;border:none;outline:1px solid white'
+st2 = (x) => `font-family:\"Consolas\", monospace;color:${x};font-size:20px;background-color:black;border:none;outline:1px solid ${x}`
+
+o1av = 0
+o1a = document.createElement("select")
+o1a.onchange = () => {o1av = o1a.value}
+o1a.setAttribute("style",st1)
 e.appendChild(o1a)
+
 o1b = document.createElement("font")
 e.appendChild(o1b)
 e.appendChild(document.createElement("br"))
-o2 = document.createElement("font")
+
+o2v = 0
+o2 = document.createElement("select")
+o2.onchange = () => {o2v = o2.value}
+o2.setAttribute("style",st1)
 e.appendChild(o2)
-o3 = document.createElement("font")
+o2l = document.createElement("font")
+o2l.setAttribute("style",st0)
+o2l.textContent = " [g]"
+e.appendChild(o2l)
+
+o2_3 = document.createElement("br")
+o2_3.setAttribute("style","display:none")
+e.appendChild(o2_3)
+
+o3v = 0
+o3 = document.createElement("select")
+o3.onchange = () => {o3v = o3.value}
+o3.setAttribute("style","display:none")
 e.appendChild(o3)
+o3l = document.createElement("font")
+o3l.setAttribute("style","display:none")
+o3l.textContent = " [l]"
+e.appendChild(o3l)
+
 e.appendChild(document.createElement("br"))
-o4a = document.createElement("font")
+
+o4v = 0
+o4a = document.createElement("select")
+o4a.onchange = () => {o4v = o4a.value}
+o4a.setAttribute("style",st1)
 e.appendChild(o4a)
 o4b = document.createElement("font")
 e.appendChild(o4b)
+
 e.appendChild(document.createElement("br"))
 o5 = document.createElement("font")
 e.appendChild(o5)
+
+o5_1 = document.createElement("select")
+o5_1.setAttribute("style",st1)
+o5_1.onchange = () => { w = w.map((u)=>u.map((uu,ui)=>ui==3?Number(o5_1.value):uu)) }
+for (let i = 0; i < 15; i++) {
+    o5_1.innerHTML += `<option value=${i} style='${st1}'>${["R","kR","MR","GR","TR"][i%5]}${[""," & blR"," & dlR"][BigInt(i)/5n]}</option>`
+}
+e.appendChild(o5_1)
+
+o5_2 = document.createElement("select")
+o5_2.setAttribute("style",st1)
+o5_2.onchange = () => { w = w.map((u)=>u.map((uu,ui)=>ui==4?Number(o5_2.value):uu)) }
+for (let i = 0; i < 5; i++) {
+    o5_2.innerHTML += `<option value=${i} style='${st1}'>${["r","kr","Mr","Gr","Tr"][i%5]}</option>`
+}
+e.appendChild(o5_2)
+
 e.appendChild(document.createElement("br"))
 o6 = document.createElement("font")
 e.appendChild(o6)
 for (let i = 0; i < 10; i++) {
-    o6p = document.createElement("font")
-    o6p.setAttribute("id",`o6-${i+1}`)
+    o6p = document.createElement("select")
+    o6p.setAttribute("id",`o6-${i}-a`)
+    o6p.setAttribute("style","display:none")
+    o6p.onchange = () => eval(`w[${i}][3] = Number(document.getElementById('o6-${i}-a').value)`)
     e.appendChild(o6p)
+    o6p = document.createElement("font")
+    o6p.setAttribute("id",`o6-${i}-b`)
+    o6p.setAttribute("style","display:none")
+    e.appendChild(o6p)
+    o6p = document.createElement("select")
+    o6p.setAttribute("id",`o6-${i}-c`)
+    o6p.setAttribute("style","display:none")
+    o6p.onchange = () => eval(`w[${i}][4] = Number(document.getElementById('o6-${i}-c').value)`)
+    e.appendChild(o6p)
+    o6br = document.createElement("br")
+    o6br.setAttribute("id",`o6-${i}-br`)
+    o6br.setAttribute("style","display:none")
+    e.appendChild(o6br)
 }
 o7 = document.createElement("font")
 e.appendChild(o7)
-o7.innerHTML = `<a href="https://crust-ulum.github.io/Ruculum/guide.html" style="color:#ff8;font-size:10px">manual</a> <a href="https://crust-ulum.github.io/Ruculum/Rucula" style="color:#ff8;font-size:10px">sounds</a>`
+o7.innerHTML = `<a href="https://crust-ulum.github.io/Ruculum/guide.html" style="color:#ff0;font-size:10px">manual</a> <a href="https://crust-ulum.github.io/Ruculum/Rucula" style="color:#ff0;font-size:10px">sounds</a>`
 
 n = 0; t = Date.now(); rt = Date.now()
-z = 1; rd = 0; h = []; w = []; zorp = false
-ou = [
-    2,
-        /* amount of rolls done:
-            0 = 123,456,789 r
-            1 = 123,456.789 kr
-            2 = 123.456789 Mr
-            3 = 1.23456789 Gr
-            4 = 0.00123457 Tr
-        */
-    2,
-    2,
-        /* global/local roll rate:
-            0 = 123,456,789 rHz
-            1 = 123,456.789 krHz
-            2 = 123.456789 MrHz
-            3 = 1.23456789 GrHz
-            4 = 0.00123457 TrHz
-            5 = 123,456,789 r/min
-            6 = 123,456.789 kr/min
-            7 = 123.456789 Mr/min
-            8 = 1.23456789 Gr/min
-            9 = 0.00123457 Tr/min
-            10 = 123,456,789 r/hr
-            11 = 123,456.789 kr/hr
-            12 = 123.456789 Mr/hr
-            13 = 1.23456789 Gr/hr
-            14 = 0.00123457 Tr/hr
-        */
-    0
-        /* rolls per chunk:
-            0 = 123,456,789 r
-            1 = 123,456.789 kr
-            2 = 123.456789 Mr
-            3 = 1.23456789 Gr
-            4 = 0.00123457 Tr
-        */
-]
-        /* rng:
-            0 = 123,456,789 R
-            1 = 123,456.789 kR
-            2 = 123.456789 MR
-            3 = 1.23456789 GR
-            4 = 0.00123457 TR
-            5 = 123,456,789 R (... blR)
-            6 = 123,456.789 kR (... blR)
-            7 = 123.456789 MR (... blR)
-            8 = 1.23456789 GR (... blR)
-            9 = 0.00123457 TR (... blR)
-            10 = 123,456,789 R (... dlR)
-            11 = 123,456.789 kR (... dlR)
-            12 = 123.456789 MR (... dlR)
-            13 = 1.23456789 GR (... dlR)
-            14 = 0.00123457 TR (... dlR)
-        */
+z = 1; rd = 0; h = []; w = []
 function sd(x) {
     return x.toString().substr(4,11) + " " + x.toString().substr(16,8) + "." + (x%1000).toString().padStart(3,"0")
 }
@@ -104,88 +115,88 @@ function sk(x) {
 function sn(x,xf) {
     return Math.floor(x).toLocaleString() + (x%1).toFixed(xf).substr(1)
 }
-function M() {
+function M(rr) {
     R = 100000000/Math.random()
-    w.push([R,sd(new Date()),8])
+    w.push([R,sd(new Date()),rr,Number(o5_1.value),Number(o5_2.value)])
     w.sort((a,b)=>b[0]-a[0])
     if (w.length > 10) w.splice(10,1)
 }
-function clicklisteners() {
-    o1a.addEventListener("click",(()=>{
-        ou[0] = (ou[0]+1)%5
-    }))
-    o2.addEventListener("click",(()=>{
-        ou[1] = (ou[1]+1)%14
-    }))
-    o3.addEventListener("click",(()=>{
-        ou[2] = (ou[2]+1)%14
-    }))
-    o4a.addEventListener("click",(()=>{
-        ou[3] = (ou[3]+1)%5
-    }))
-    for (let i = 0; i < 10; i++) {
-        document.getElementById(`o6-${i+1}`).addEventListener("click",(()=>{
-            w[i][2] = (w[i][2]+1)%14
-        }))
-    }
+function oA(x,uu) {
+    let h = []
+    h.push(x.toLocaleString() + " r")
+    h.push(Math.floor(x/1e3).toLocaleString() + (x/1e3%1).toFixed(3).substr(1) + " kr")
+    h.push(Math.floor(x/1e6).toLocaleString() + (x/1e6%1).toFixed(6).substr(1) + " Mr")
+    h.push(Math.floor(x/1e9).toLocaleString() + (x/1e9%1).toFixed(8).substr(1) + " Gr")
+    h.push(Math.floor(x/1e12).toLocaleString() + (x/1e12%1).toFixed(8).substr(1) + " Tr")
+    return h.map((a,ia)=>`<option value=${ia} style='${st2(uu)}'>${a}</option>`).join("")
 }
-function o14f(x,xx) {
-    if (xx == 0) return x.toLocaleString() + " r"
-    if (xx == 1) return Math.floor(x/1e3).toLocaleString() + (x/1e3%1).toFixed(3).substr(1) + " kr"
-    if (xx == 2) return Math.floor(x/1e6).toLocaleString() + (x/1e6%1).toFixed(6).substr(1) + " Mr"
-    if (xx == 3) return Math.floor(x/1e9).toLocaleString() + (x/1e9%1).toFixed(8).substr(1) + " Gr"
-    if (xx == 4) return Math.floor(x/1e12).toLocaleString() + (x/1e12%1).toFixed(8).substr(1) + " Tr"
+function oB(x) {
+    let h = new Array(20).fill(0)
+    return h.map((u,xx)=>{
+        let y = Math.floor(xx/5)
+        let a = ""
+        let k = 0
+        if (y == 0) k = x
+        if (y == 1) k = x*60
+        if (y == 2) k = x*60*60
+        if (y == 3) k = x*60*60*24
+        if (xx%5 == 0) a = Math.floor(k).toLocaleString() + (k%1).toFixed(3).substr(1)
+        if (xx%5 == 1) a = Math.floor(k/1e3).toLocaleString() + (k/1e3%1).toFixed(3).substr(1)
+        if (xx%5 == 2) a = Math.floor(k/1e6).toLocaleString() + (k/1e6%1).toFixed(6).substr(1)
+        if (xx%5 == 3) a = Math.floor(k/1e9).toLocaleString() + (k/1e9%1).toFixed(8).substr(1)
+        if (xx%5 == 4) a = Math.floor(k/1e12).toLocaleString() + (k/1e12%1).toFixed(8).substr(1)
+        return `<option value=${xx} style='${st1}'>${a + " " + ["r","kr","Mr","Gr","Tr"][xx%5] + ["Hz","/min","/hr","/d"][y]}</option>`
+    }).join("")
 }
-function o23f(x,xx) {
-    let y = Math.floor(xx/5)
-    let a = ""
-    let k = 0
-    if (y == 0) k = x
-    if (y == 1) k = x*60
-    if (y == 2) k = x*60*60
-    if (xx%5 == 0) a = Math.floor(k).toLocaleString() + (k%1).toFixed(3).substr(1)
-    if (xx%5 == 1) a = Math.floor(k/1e3).toLocaleString() + (k/1e3%1).toFixed(3).substr(1)
-    if (xx%5 == 2) a = Math.floor(k/1e6).toLocaleString() + (k/1e6%1).toFixed(6).substr(1)
-    if (xx%5 == 3) a = Math.floor(k/1e9).toLocaleString() + (k/1e9%1).toFixed(8).substr(1)
-    if (xx%5 == 4) a = Math.floor(k/1e12).toLocaleString() + (k/1e12%1).toFixed(8).substr(1)
-    return a + " " + ["r","kr","Mr","Gr","Tr"][xx%5] + ["Hz","/min","/hr"][y]
+function oC(x,uu) {
+    let h = new Array(15).fill(0)
+    return h.map((u,xx)=>{
+        let y = Math.floor(xx/5)
+        let a = ""; let b = ""
+        if (y == 0) b = ""
+        if (y == 1) b = ` (${sn(Math.log2(x),6)} blR)`
+        if (y == 2) b = ` (${sn(Math.log10(x),6)} dlR)`
+        if (xx%5 == 0) a = x.toLocaleString() + " R"
+        if (xx%5 == 1) a = Math.floor(x/1e3).toLocaleString() + (x/1e3%1).toFixed(3).substr(1) + " kR"
+        if (xx%5 == 2) a = Math.floor(x/1e6).toLocaleString() + (x/1e6%1).toFixed(6).substr(1) + " MR"
+        if (xx%5 == 3) a = Math.floor(x/1e9).toLocaleString() + (x/1e9%1).toFixed(8).substr(1) + " GR"
+        if (xx%5 == 4) a = Math.floor(x/1e12).toLocaleString() + (x/1e12%1).toFixed(8).substr(1) + " TR"
+        return `<option value=${xx} style='${st2(uu)}'>${a + b}</option>`
+    }).join("")
 }
-function o5f(x,xx) {
-    let y = Math.floor(xx/5)
-    let a = ""; let b = ""
-    if (y == 0) b = ""
-    if (y == 1) b = ` (${sn(Math.log2(x),6)} blR)`
-    if (y == 2) b = ` (${sn(Math.log10(x),6)} dlR)`
-    if (xx%5 == 0) a = x.toLocaleString() + " R"
-    if (xx%5 == 1) a = Math.floor(x/1e3).toLocaleString() + (x/1e3%1).toFixed(3).substr(1) + " kR"
-    if (xx%5 == 2) a = Math.floor(x/1e6).toLocaleString() + (x/1e6%1).toFixed(6).substr(1) + " MR"
-    if (xx%5 == 3) a = Math.floor(x/1e9).toLocaleString() + (x/1e9%1).toFixed(8).substr(1) + " GR"
-    if (xx%5 == 4) a = Math.floor(x/1e12).toLocaleString() + (x/1e12%1).toFixed(8).substr(1) + " TR"
-    return a + b
-}
-clicklisteners()
 st = sd(new Date())
+q = Number(prompt("bulk roll/roll: ", "25000000"))
 I = setInterval(()=>{
-    q = 25_000_000
-    for (let i = 0; i < 25_000_000; i++) {
+    for (let i = 0; i < q; i++) {
         if (Math.random() < 0.00000001) {
-            M()
+            M(i+n+1)
         }
     }
     n += q; prt = rt; rt = Date.now(); rd++
     S = (rt-t)/1000; S_ = (rt-prt)/1000
     h.push(S_); if (h.length > 100) h.splice(0,1)
     ht = 0; h.map((x)=>ht+=x)
-    o1a.innerHTML = o14f(rd*q,ou[0])
+    o1a.innerHTML = oA(rd*q,"white"); o1a.value = o1av
     o1b.innerHTML = ` / ${sk(S)} (${S.toFixed(3)}s)`
-    o2.innerHTML = o23f(n/S,ou[1]) + " [g]"
-    o3.innerHTML = h.length == 100 ? "\n" + o23f(q*h.length/ht,ou[2]) + " [l]" : ""
-    o4a.innerHTML = o14f(q,ou[3])
+    o2.innerHTML = oB(n/S) + " [g]"; o2.value = o2v
+    if (h.length == 100) { o3.setAttribute("style",st1); o3l.setAttribute("style",st0); o2_3.setAttribute("style","") }
+    o3.innerHTML = (h.length == 100 ? oB(q*h.length/ht) : ""); o3.value = o3v
+    o4a.innerHTML = oA(q,"white"); o4a.value = o4v
     o4b.innerHTML = ` in ${S_.toFixed(3)}s`
-    o5.innerHTML = `Start: ${st}`
+    o5.innerHTML = `Start: ${st}\nDefault: `
     for (let i = 0; i < w.length; i++) {
-        document.getElementById(`o6-${i+1}`).innerHTML =
-`<font style="color:hsl(${Math.log2(w[i][0])*15},100%,50%)">${o5f(w[i][0],w[i][2])} [${w[i][1]}]</font>\n`
+        document.getElementById(`o6-${i}-br`).setAttribute("style","")
+        
+        document.getElementById(`o6-${i}-a`).setAttribute("style",st2(`hsl(${Math.log2(w[i][0])*15},100%,50%)`))
+        document.getElementById(`o6-${i}-a`).innerHTML = oC(w[i][0],`hsl(${Math.log2(w[i][0])*15},100%,50%)`)
+        document.getElementById(`o6-${i}-a`).value = w[i][3]
+        
+        document.getElementById(`o6-${i}-b`).setAttribute("style",`font-family:\"Consolas\", monospace;color:hsl(${Math.log2(w[i][0])*15},100%,50%);font-size:20px;word-break:break-word;user-select:none;white-space:pre-wrap`)
+        document.getElementById(`o6-${i}-b`).innerHTML = " " + w[i][1] + " "
+        
+        document.getElementById(`o6-${i}-c`).setAttribute("style",st2(`hsl(${Math.log2(w[i][0])*15},100%,50%)`))
+        document.getElementById(`o6-${i}-c`).innerHTML = oA(w[i][2],`hsl(${Math.log2(w[i][0])*15},100%,50%)`)
+        document.getElementById(`o6-${i}-c`).value = w[i][4]
     }
 },0)
 </script>
